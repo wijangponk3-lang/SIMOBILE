@@ -1,0 +1,9 @@
+<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Pengaturan</ion-title></ion-toolbar></ion-header>
+<ion-content>
+  <ion-list>
+    <ion-item>
+      <ion-icon name="moon" slot="start"></ion-icon>
+      <ion-toggle [checked]="theme.isDark" (ionChange)="theme.setDark($event.detail.checked)" justify="space-between">Mode Gelap</ion-toggle>
+    </ion-item>
+  </ion-list>
+</ion-content>

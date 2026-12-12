@@ -1,0 +1,13 @@
+<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-back-button defaultHref="/produk"></ion-back-button></ion-buttons><ion-title>Detail Produk</ion-title><ion-buttons slot="end"><ion-button routerLink="/keranjang"><ion-icon name="cart" slot="icon-only"></ion-icon></ion-button></ion-buttons></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <div *ngIf="produk">
+    <img [src]="produk.gambar || kosong" [alt]="produk.nama">
+    <h1>{{produk.nama}}</h1>
+    <p>Stok: {{produk.stok}}</p>
+    <p>Harga beli: Rp {{produk.hargaBeli | number}}</p>
+    <p>Harga jual: Rp {{produk.hargaJual | number}}</p>
+    <p>Untung per barang: Rp {{produk.hargaJual - produk.hargaBeli | number}}</p>
+    <ion-button expand="block" [disabled]="produk.stok === 0" (click)="tambah()">Tambah ke keranjang</ion-button>
+    <p>{{pesan}}</p>
+  </div>
+</ion-content>

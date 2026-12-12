@@ -1,0 +1,22 @@
+<ion-app>
+  <ion-menu contentId="main-content">
+    <ion-header><ion-toolbar color="primary"><ion-title>Toko Makmur Jaya</ion-title></ion-toolbar></ion-header>
+    <ion-content>
+      <ion-menu-toggle>
+        <ion-item routerLink="/pengaturan"><ion-icon name="settings" slot="start"></ion-icon><ion-label>Pengaturan</ion-label></ion-item>
+        <ion-item routerLink="/tentang"><ion-icon name="information-circle" slot="start"></ion-icon><ion-label>Tentang Aplikasi</ion-label></ion-item>
+        <ion-item id="logout" button><ion-icon name="log-out" slot="start"></ion-icon><ion-label>Logout</ion-label></ion-item>
+      </ion-menu-toggle>
+    </ion-content>
+  </ion-menu>
+  <ion-alert trigger="logout" header="Logout" message="Simulasi: Anda sudah keluar." [buttons]="['OK']"></ion-alert>
+
+  <ion-tabs id="main-content">
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="dashboard"><ion-icon name="home"></ion-icon><ion-label>Dashboard</ion-label></ion-tab-button>
+      <ion-tab-button tab="produk"><ion-icon name="list"></ion-icon><ion-label>Produk</ion-label></ion-tab-button>
+      <ion-tab-button tab="transaksi"><ion-icon name="receipt"></ion-icon><ion-label>Transaksi</ion-label></ion-tab-button>
+      <ion-tab-button tab="profil"><ion-icon name="person"></ion-icon><ion-label>Profil</ion-label></ion-tab-button>
+    </ion-tab-bar>
+  </ion-tabs>
+</ion-app>

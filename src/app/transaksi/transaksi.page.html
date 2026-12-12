@@ -1,0 +1,15 @@
+<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Transaksi</ion-title></ion-toolbar></ion-header>
+<ion-content>
+  <ion-accordion-group>
+    <ion-accordion *ngFor="let t of transaksiService.riwayat" value="{{t.id}}">
+      <ion-item slot="header">
+        <ion-label><h2>Transaksi {{t.id}}</h2><p>{{t.tanggal | date:'dd/MM/yyyy HH:mm'}}</p></ion-label>
+        <ion-note slot="end">Rp {{t.total | number}}</ion-note>
+      </ion-item>
+      <div class="ion-padding" slot="content">
+        <p *ngFor="let i of t.items">{{i.nama}}: {{i.jumlah}} x Rp {{i.harga | number}}</p>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+  <p class="ion-padding" *ngIf="transaksiService.riwayat.length === 0">Belum ada transaksi.</p>
+</ion-content>

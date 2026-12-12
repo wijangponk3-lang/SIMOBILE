@@ -1,0 +1,5 @@
+.photo img { width: 100%; height: 200px; object-fit: cover; border-radius: 16px; }
+.photo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+ion-item { --border-radius: 12px; margin-top: 12px; }
+ion-note { display: block; padding: 4px 6px 0; }
+.save { margin-top: 24px; }

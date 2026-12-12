@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/produk"></ion-back-button></ion-buttons>
+    <ion-title>{{ editId ? 'Edit Produk' : 'Tambah Produk' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="photo">
+    <img [src]="image || placeholder" alt="Foto produk">
+    <div class="photo-actions">
+      <ion-button size="small" fill="outline" (click)="pickPhoto('camera')"><ion-icon name="camera" slot="start"></ion-icon>Kamera</ion-button>
+      <ion-button size="small" fill="outline" (click)="pickPhoto('gallery')"><ion-icon name="images" slot="start"></ion-icon>Galeri</ion-button>
+      <ion-button size="small" fill="clear" color="danger" *ngIf="image" (click)="removePhoto()">Hapus foto</ion-button>
+    </div>
+  </div>
+
+  <form [formGroup]="form">
+    <ion-item><ion-input label="Nama produk" labelPlacement="floating" formControlName="name"></ion-input></ion-item>
+    <ion-note color="danger" *ngIf="errorOf('name') as msg">{{ msg }}</ion-note>
+
+    <ion-item>
+      <ion-select label="Kategori" labelPlacement="floating" interface="popover" formControlName="category">
+        <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-note color="danger" *ngIf="errorOf('category') as msg">{{ msg }}</ion-note>
+
+    <ion-item><ion-input type="number" label="Harga beli (Rp)" labelPlacement="floating" formControlName="buyPrice"></ion-input></ion-item>
+    <ion-note color="danger" *ngIf="errorOf('buyPrice') as msg">{{ msg }}</ion-note>
+
+    <ion-item><ion-input type="number" label="Harga jual (Rp)" labelPlacement="floating" formControlName="sellPrice"></ion-input></ion-item>
+    <ion-note color="danger" *ngIf="errorOf('sellPrice') as msg">{{ msg }}</ion-note>
+
+    <ion-item><ion-input type="number" label="Stok" labelPlacement="floating" formControlName="stock"></ion-input></ion-item>
+    <ion-note color="danger" *ngIf="errorOf('stock') as msg">{{ msg }}</ion-note>
+  </form>
+
+  <ion-button expand="block" class="save" (click)="save()">Simpan</ion-button>
+</ion-content>
