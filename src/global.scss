@@ -19,3 +19,126 @@
 /* Gaya aplikasi */
 @import "./theme/app-ui.scss";
 @import "./theme/leaflet-theme.scss";
+
+/* Pastikan splash screen tidak pernah memblokir klik */
+#splash {
+  pointer-events: none !important;
+}
+
+/* Layout utama: router-outlet di atas, navigasi bawah menempel rapi di bawah */
+#main-content > ion-router-outlet {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: block;
+}
+
+/* Navigasi Bawah */
+.bottom-nav {
+  position: relative;
+  z-index: 100;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 64px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+}
+
+.bottom-nav a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-muted);
+  border-radius: 12px;
+  transition: color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+
+.bottom-nav a ion-icon {
+  font-size: 21px;
+}
+
+.bottom-nav a:hover {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.bottom-nav a.active {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.bottom-nav a.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #10b981;
+}
+
+/* Highlight badge untuk penanda judul halaman ("Dashboard", "Produk", dll.) */
+ion-header ion-toolbar {
+  --min-height: 58px;
+  --padding-start: 10px;
+  --padding-end: 14px;
+}
+
+ion-header ion-toolbar ion-title {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: max-content;
+  flex: 0 0 auto;
+  padding: 6px 16px;
+  margin-left: 4px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08));
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14);
+}
+
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-title {
+  color: #047857;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.06));
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+ion-header ion-toolbar ion-title::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+/* Pastikan drawer kiri selalu berada di lapisan paling atas & merespons klik penuh */
+ion-menu {
+  --width: 275px;
+  z-index: 1000 !important;
+}
+
+ion-menu .menu-list ion-item {
+  cursor: pointer;
+  pointer-events: auto !important;
+}

@@ -1,28 +1,55 @@
 <ion-app>
-  <ion-menu contentId="main-content">
+  <ion-menu contentId="main-content" type="overlay">
     <ion-content>
       <div class="menu-brand">
         <div class="logo"><ion-icon name="storefront"></ion-icon></div>
         <div><strong>Toko Makmur Jaya</strong><span>SIMOBILE Kasir</span></div>
       </div>
       <ion-list lines="none" class="menu-list">
-        <ion-menu-toggle auto-hide="false">
-          <ion-item routerLink="/cabang"><ion-icon name="location-outline" slot="start"></ion-icon><ion-label>Peta Cabang</ion-label></ion-item>
-          <ion-item routerLink="/pengaturan"><ion-icon name="settings-outline" slot="start"></ion-icon><ion-label>Pengaturan</ion-label></ion-item>
-          <ion-item routerLink="/tentang"><ion-icon name="information-circle-outline" slot="start"></ion-icon><ion-label>Tentang Aplikasi</ion-label></ion-item>
-          <ion-item button class="logout" (click)="logout()"><ion-icon name="log-out-outline" slot="start"></ion-icon><ion-label>Logout</ion-label></ion-item>
-        </ion-menu-toggle>
+        <ion-item button detail="false" (click)="goTo('/cabang')">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          <ion-label>Peta Cabang</ion-label>
+        </ion-item>
+        <ion-item button detail="false" (click)="goTo('/pengaturan')">
+          <ion-icon name="settings-outline" slot="start"></ion-icon>
+          <ion-label>Pengaturan</ion-label>
+        </ion-item>
+        <ion-item button detail="false" (click)="goTo('/tentang')">
+          <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+          <ion-label>Tentang Aplikasi</ion-label>
+        </ion-item>
+        <ion-item button detail="false" class="logout" (click)="logout()">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <ion-label>Logout</ion-label>
+        </ion-item>
       </ion-list>
     </ion-content>
   </ion-menu>
 
-  <ion-tabs id="main-content">
-    <ion-tab-bar slot="bottom">
-      <ion-tab-button tab="dashboard"><ion-icon name="grid-outline"></ion-icon><ion-label>Dashboard</ion-label></ion-tab-button>
-      <ion-tab-button tab="produk"><ion-icon name="cube-outline"></ion-icon><ion-label>Produk</ion-label></ion-tab-button>
-      <ion-tab-button tab="transaksi"><ion-icon name="receipt-outline"></ion-icon><ion-label>Transaksi</ion-label></ion-tab-button>
-      <ion-tab-button tab="cabang"><ion-icon name="map-outline"></ion-icon><ion-label>Cabang</ion-label></ion-tab-button>
-      <ion-tab-button tab="profil"><ion-icon name="person-outline"></ion-icon><ion-label>Profil</ion-label></ion-tab-button>
-    </ion-tab-bar>
-  </ion-tabs>
+  <div class="ion-page" id="main-content">
+    <ion-router-outlet></ion-router-outlet>
+
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <ion-icon name="grid-outline"></ion-icon>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/produk" routerLinkActive="active">
+        <ion-icon name="cube-outline"></ion-icon>
+        <span>Produk</span>
+      </a>
+      <a routerLink="/transaksi" routerLinkActive="active">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <span>Transaksi</span>
+      </a>
+      <a routerLink="/cabang" routerLinkActive="active">
+        <ion-icon name="map-outline"></ion-icon>
+        <span>Cabang</span>
+      </a>
+      <a routerLink="/profil" routerLinkActive="active">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </div>
 </ion-app>

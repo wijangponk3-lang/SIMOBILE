@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { AlertController, MenuController } from '@ionic/angular/lazy';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
 import { SyncService } from './services/sync.service';
 import { ThemeService } from './services/theme.service';
@@ -11,20 +11,33 @@ import { ThemeService } from './services/theme.service';
   standalone: false
 })
 export class AppComponent {
-  // ThemeService dan SyncService dibuat sejak aplikasi mulai: tema langsung terpasang dan pemantau koneksi aktif
-  constructor(private theme: ThemeService, private sync: SyncService,
-    private alertCtrl: AlertController, private router: Router) {
-    defineCustomElements(window);   // komponen kamera untuk versi web/PWA
+  constructor(
+    private theme: ThemeService,
+    private sync: SyncService,
+    private alertCtrl: AlertController,
+    private menuCtrl: MenuController,
+    private router: Router
+  ) {
+    defineCustomElements(window);
   }
 
-  /** Logout simulasi: konfirmasi dulu, lalu kembali ke Dashboard */
+  async openMenu() {
+    await this.menuCtrl.open();
+  }
+
+  async goTo(path: string) {
+    await this.router.navigateByUrl(path);
+    await this.menuCtrl.close();
+  }
+
   async logout() {
+    await this.menuCtrl.close();
     const alert = await this.alertCtrl.create({
       header: 'Keluar',
       message: 'Yakin ingin keluar dari SIMOBILE?',
       buttons: [
         { text: 'Batal', role: 'cancel' },
-        { text: 'Keluar', role: 'confirm', handler: () => { this.router.navigate(['/dashboard']); } },
+        { text: 'Keluar', role: 'confirm', handler: () => { this.router.navigateByUrl('/dashboard'); } },
       ],
     });
     await alert.present();
