@@ -54,6 +54,12 @@ export class ProdukPage implements OnDestroy {
     }
   }
 
+  onImgError(event: Event) {
+  const img = event.target as HTMLImageElement;
+  if (img.src !== this.placeholder) {
+    img.src = this.placeholder;
+  }
+  }
   ngOnDestroy() {
     this.sub?.unsubscribe();
   }

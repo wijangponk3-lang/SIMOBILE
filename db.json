@@ -7,7 +7,7 @@
                          "buyPrice":  68000,
                          "sellPrice":  74500,
                          "stock":  23,
-                         "image":  ""
+                         "image":  "assets/produk/1.jpg"
                      },
                      {
                          "id":  "2",
@@ -16,7 +16,7 @@
                          "buyPrice":  135000,
                          "sellPrice":  148000,
                          "stock":  6,
-                         "image":  ""
+                         "image":  "assets/produk/2.jpg"
                      },
                      {
                          "id":  "3",
@@ -25,7 +25,7 @@
                          "buyPrice":  11500,
                          "sellPrice":  13500,
                          "stock":  39,
-                         "image":  ""
+                         "image":  "assets/produk/3.jpg"
                      },
                      {
                          "id":  "4",
@@ -34,7 +34,7 @@
                          "buyPrice":  38000,
                          "sellPrice":  42500,
                          "stock":  0,
-                         "image":  ""
+                         "image":  "assets/produk/4.jpg"
                      },
                      {
                          "id":  "5",
@@ -43,7 +43,7 @@
                          "buyPrice":  17000,
                          "sellPrice":  19500,
                          "stock":  17,
-                         "image":  ""
+                         "image":  "assets/produk/5.jpg"
                      },
                      {
                          "id":  "6",
@@ -52,7 +52,7 @@
                          "buyPrice":  21500,
                          "sellPrice":  24000,
                          "stock":  11,
-                         "image":  ""
+                         "image":  "assets/produk/6.jpg"
                      },
                      {
                          "id":  "7",
@@ -61,7 +61,7 @@
                          "buyPrice":  2500,
                          "sellPrice":  3500,
                          "stock":  85,
-                         "image":  ""
+                         "image":  "assets/produk/7.jpg"
                      },
                      {
                          "id":  "8",
@@ -70,7 +70,7 @@
                          "buyPrice":  16000,
                          "sellPrice":  18000,
                          "stock":  30,
-                         "image":  ""
+                         "image":  "assets/produk/8.jpg"
                      },
                      {
                          "id":  "9",
@@ -79,7 +79,7 @@
                          "buyPrice":  12500,
                          "sellPrice":  14500,
                          "stock":  0,
-                         "image":  ""
+                         "image":  "assets/produk/9.jpg"
                      },
                      {
                          "id":  "10",
@@ -88,7 +88,7 @@
                          "buyPrice":  6000,
                          "sellPrice":  7500,
                          "stock":  55,
-                         "image":  ""
+                         "image":  "assets/produk/10.jpg"
                      },
                      {
                          "id":  "11",
@@ -97,7 +97,7 @@
                          "buyPrice":  11000,
                          "sellPrice":  13000,
                          "stock":  22,
-                         "image":  ""
+                         "image":  "assets/produk/11.jpg"
                      },
                      {
                          "id":  "12",
@@ -106,7 +106,7 @@
                          "buyPrice":  2900,
                          "sellPrice":  3500,
                          "stock":  200,
-                         "image":  ""
+                         "image":  "assets/produk/12.jpg"
                      }
                  ],
     "transactions":  [

@@ -39,7 +39,7 @@
   <div class="product-grid">
     <article class="product-card" *ngFor="let p of filtered" [routerLink]="['/produk', p.id]">
       <div class="product-thumb">
-        <img [src]="p.image || placeholder" [alt]="p.name" loading="lazy">
+        <img [src]="p.image || placeholder" (error)="onImgError($event)" [alt]="p.name" loading="lazy">
         <span class="badge" [class.warn]="p.stock > 0 && p.stock <= 10" [class.danger]="p.stock === 0">
           {{ p.stock === 0 ? 'Stok habis' : 'Stok ' + p.stock }}
         </span>

@@ -466,3 +466,138 @@ ion-content ion-button.button-disabled {
   border-radius: 0 0 4px 4px;
   background: #10b981;
 }
+
+ion-alert {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(4px);
+}
+
+ion-alert ion-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  z-index: 1 !important;
+}
+
+ion-alert .alert-wrapper {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 360px !important;
+  padding: 24px 22px 20px !important;
+  border-radius: 20px !important;
+  background: var(--app-surface, #131c18) !important;
+  border: 1px solid var(--app-border, rgba(255, 255, 255, 0.14)) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+  color: var(--ion-text-color, #f1f5f9) !important;
+  text-align: center !important;
+  animation: alertPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes alertPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+ion-alert .alert-head {
+  padding: 0 0 10px !important;
+  text-align: center !important;
+}
+
+ion-alert .alert-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: var(--ion-text-color, #ffffff) !important;
+}
+
+ion-alert .alert-sub-title {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--app-muted, #94a3b8) !important;
+}
+
+ion-alert .alert-message {
+  padding: 0 0 22px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--app-muted, #cbd5e1) !important;
+  text-align: center !important;
+  max-height: none !important;
+}
+
+ion-alert .alert-button-group {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  padding: 0 !important;
+}
+
+ion-alert .alert-button-group:has(> button:only-child) {
+  grid-template-columns: 1fr !important;
+}
+
+ion-alert .alert-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--app-border, rgba(255, 255, 255, 0.16)) !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+  color: var(--ion-text-color, #f1f5f9) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, transform 0.1s ease !important;
+}
+
+ion-alert .alert-button:hover {
+  background: rgba(148, 163, 184, 0.24) !important;
+}
+
+ion-alert .alert-button:active {
+  transform: scale(0.97) !important;
+}
+
+ion-alert .alert-button-role-confirm,
+ion-alert .alert-button:last-child:not(.alert-button-role-cancel) {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.32) !important;
+}
+
+ion-alert .alert-button-role-confirm:hover,
+ion-alert .alert-button:last-child:not(.alert-button-role-cancel):hover {
+  background: linear-gradient(135deg, #f87171, #ef4444) !important;
+}
+
+ion-alert .alert-button-inner {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  color: inherit !important;
+}

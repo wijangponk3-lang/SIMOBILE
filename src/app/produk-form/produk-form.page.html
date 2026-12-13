@@ -1,40 +1,92 @@
 <ion-header>
-  <ion-toolbar color="primary">
-    <ion-buttons slot="start"><ion-back-button defaultHref="/produk"></ion-back-button></ion-buttons>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <a routerLink="/produk" class="header-icon-btn" aria-label="Kembali ke Produk">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+    </ion-buttons>
     <ion-title>{{ editId ? 'Edit Produk' : 'Tambah Produk' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div class="photo">
-    <img [src]="image || placeholder" alt="Foto produk">
-    <div class="photo-actions">
-      <ion-button size="small" fill="outline" (click)="pickPhoto('camera')"><ion-icon name="camera" slot="start"></ion-icon>Kamera</ion-button>
-      <ion-button size="small" fill="outline" (click)="pickPhoto('gallery')"><ion-icon name="images" slot="start"></ion-icon>Galeri</ion-button>
-      <ion-button size="small" fill="clear" color="danger" *ngIf="image" (click)="removePhoto()">Hapus foto</ion-button>
+<ion-content>
+  <div class="page form-page">
+    <!-- Kartu Upload & Preview Foto -->
+    <div class="form-card photo-card">
+      <div class="photo-preview">
+        <img [src]="image || placeholder" alt="Foto produk" />
+        <button type="button" class="btn-remove-img" *ngIf="image" (click)="removePhoto()" aria-label="Hapus foto">
+          <ion-icon name="trash-outline"></ion-icon>
+          <span>Hapus</span>
+        </button>
+      </div>
+
+      <input #fileInput type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
+
+      <div class="photo-btn-group">
+        <button type="button" class="btn-photo primary" (click)="fileInput.click()">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>Pilih dari File / Galeri</span>
+        </button>
+        <button type="button" class="btn-photo" (click)="pickPhoto('camera')">
+          <ion-icon name="camera-outline"></ion-icon>
+          <span>Kamera</span>
+        </button>
+      </div>
+
+      <div class="field-group url-group">
+        <label class="field-label" for="img-url">Atau Path Lokal / URL Gambar</label>
+        <input
+          id="img-url"
+          type="text"
+          class="field-input"
+          placeholder="Contoh: assets/produk/beras.jpg atau https://..."
+          [value]="image.startsWith('data:') ? '' : image"
+          (input)="onUrlInput($event)" />
+      </div>
     </div>
+
+    <!-- Form Data Produk -->
+    <form [formGroup]="form" class="form-card">
+      <div class="field-group">
+        <label class="field-label" for="prod-name">Nama Produk</label>
+        <input id="prod-name" type="text" class="field-input" placeholder="Contoh: Beras Pandan Wangi 5 kg" formControlName="name" />
+        <span class="field-error" *ngIf="errorOf('name') as msg">{{ msg }}</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="prod-cat">Kategori</label>
+        <select id="prod-cat" class="field-input" formControlName="category">
+          <option value="" disabled>-- Pilih Kategori --</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+        <span class="field-error" *ngIf="errorOf('category') as msg">{{ msg }}</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="prod-buy">Harga Beli (Rp)</label>
+          <input id="prod-buy" type="number" class="field-input" placeholder="0" formControlName="buyPrice" />
+          <span class="field-error" *ngIf="errorOf('buyPrice') as msg">{{ msg }}</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prod-sell">Harga Jual (Rp)</label>
+          <input id="prod-sell" type="number" class="field-input" placeholder="0" formControlName="sellPrice" />
+          <span class="field-error" *ngIf="errorOf('sellPrice') as msg">{{ msg }}</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="prod-stock">Stok Tersedia</label>
+        <input id="prod-stock" type="number" class="field-input" placeholder="0" formControlName="stock" />
+        <span class="field-error" *ngIf="errorOf('stock') as msg">{{ msg }}</span>
+      </div>
+
+      <button type="button" class="btn-save-product" (click)="save()">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>Simpan Produk</span>
+      </button>
+    </form>
   </div>
-
-  <form [formGroup]="form">
-    <ion-item><ion-input label="Nama produk" labelPlacement="floating" formControlName="name"></ion-input></ion-item>
-    <ion-note color="danger" *ngIf="errorOf('name') as msg">{{ msg }}</ion-note>
-
-    <ion-item>
-      <ion-select label="Kategori" labelPlacement="floating" interface="popover" formControlName="category">
-        <ion-select-option *ngFor="let c of categories" [value]="c">{{ c }}</ion-select-option>
-      </ion-select>
-    </ion-item>
-    <ion-note color="danger" *ngIf="errorOf('category') as msg">{{ msg }}</ion-note>
-
-    <ion-item><ion-input type="number" label="Harga beli (Rp)" labelPlacement="floating" formControlName="buyPrice"></ion-input></ion-item>
-    <ion-note color="danger" *ngIf="errorOf('buyPrice') as msg">{{ msg }}</ion-note>
-
-    <ion-item><ion-input type="number" label="Harga jual (Rp)" labelPlacement="floating" formControlName="sellPrice"></ion-input></ion-item>
-    <ion-note color="danger" *ngIf="errorOf('sellPrice') as msg">{{ msg }}</ion-note>
-
-    <ion-item><ion-input type="number" label="Stok" labelPlacement="floating" formControlName="stock"></ion-input></ion-item>
-    <ion-note color="danger" *ngIf="errorOf('stock') as msg">{{ msg }}</ion-note>
-  </form>
-
-  <ion-button expand="block" class="save" (click)="save()">Simpan</ion-button>
 </ion-content>
