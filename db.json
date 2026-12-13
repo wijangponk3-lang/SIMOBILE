@@ -1,181 +1,209 @@
 {
-    "products":  [
-                     {
-                         "id":  "1",
-                         "name":  "Beras Pandan Wangi 5 kg",
-                         "category":  "Beras \u0026 Tepung",
-                         "buyPrice":  68000,
-                         "sellPrice":  74500,
-                         "stock":  23,
-                         "image":  "assets/produk/1.jpg"
-                     },
-                     {
-                         "id":  "2",
-                         "name":  "Beras Premium 10 kg",
-                         "category":  "Beras \u0026 Tepung",
-                         "buyPrice":  135000,
-                         "sellPrice":  148000,
-                         "stock":  6,
-                         "image":  "assets/produk/2.jpg"
-                     },
-                     {
-                         "id":  "3",
-                         "name":  "Tepung Terigu 1 kg",
-                         "category":  "Beras \u0026 Tepung",
-                         "buyPrice":  11500,
-                         "sellPrice":  13500,
-                         "stock":  39,
-                         "image":  "assets/produk/3.jpg"
-                     },
-                     {
-                         "id":  "4",
-                         "name":  "Minyak Goreng 2 L",
-                         "category":  "Minyak \u0026 Bumbu",
-                         "buyPrice":  38000,
-                         "sellPrice":  42500,
-                         "stock":  0,
-                         "image":  "assets/produk/4.jpg"
-                     },
-                     {
-                         "id":  "5",
-                         "name":  "Minyak Goreng 1 L",
-                         "category":  "Minyak \u0026 Bumbu",
-                         "buyPrice":  17000,
-                         "sellPrice":  19500,
-                         "stock":  17,
-                         "image":  "assets/produk/5.jpg"
-                     },
-                     {
-                         "id":  "6",
-                         "name":  "Kecap Manis 520 ml",
-                         "category":  "Minyak \u0026 Bumbu",
-                         "buyPrice":  21500,
-                         "sellPrice":  24000,
-                         "stock":  11,
-                         "image":  "assets/produk/6.jpg"
-                     },
-                     {
-                         "id":  "7",
-                         "name":  "Garam Dapur 250 g",
-                         "category":  "Minyak \u0026 Bumbu",
-                         "buyPrice":  2500,
-                         "sellPrice":  3500,
-                         "stock":  85,
-                         "image":  "assets/produk/7.jpg"
-                     },
-                     {
-                         "id":  "8",
-                         "name":  "Gula Pasir 1 kg",
-                         "category":  "Gula \u0026 Susu",
-                         "buyPrice":  16000,
-                         "sellPrice":  18000,
-                         "stock":  30,
-                         "image":  "assets/produk/8.jpg"
-                     },
-                     {
-                         "id":  "9",
-                         "name":  "Susu Kental Manis 370 g",
-                         "category":  "Gula \u0026 Susu",
-                         "buyPrice":  12500,
-                         "sellPrice":  14500,
-                         "stock":  0,
-                         "image":  "assets/produk/9.jpg"
-                     },
-                     {
-                         "id":  "10",
-                         "name":  "Teh Celup 25 kantong",
-                         "category":  "Minuman",
-                         "buyPrice":  6000,
-                         "sellPrice":  7500,
-                         "stock":  55,
-                         "image":  "assets/produk/10.jpg"
-                     },
-                     {
-                         "id":  "11",
-                         "name":  "Kopi Bubuk 165 g",
-                         "category":  "Minuman",
-                         "buyPrice":  11000,
-                         "sellPrice":  13000,
-                         "stock":  22,
-                         "image":  "assets/produk/11.jpg"
-                     },
-                     {
-                         "id":  "12",
-                         "name":  "Mi Instan Goreng",
-                         "category":  "Mi Instan",
-                         "buyPrice":  2900,
-                         "sellPrice":  3500,
-                         "stock":  200,
-                         "image":  "assets/produk/12.jpg"
-                     }
-                 ],
-    "transactions":  [
-                         {
-                             "date":  "2026-12-13T21:34:29.173Z",
-                             "cashier":  {
-                                             "id":  1,
-                                             "name":  "Kasir Utama",
-                                             "branch":  "Toko Makmur Jaya"
-                                         },
-                             "customer":  {
-                                              "name":  "Pelanggan Umum",
-                                              "phone":  ""
-                                          },
-                             "items":  [
-                                           {
-                                               "productId":  "6",
-                                               "name":  "Kecap Manis 520 ml",
-                                               "price":  24000,
-                                               "quantity":  1
-                                           },
-                                           {
-                                               "productId":  "5",
-                                               "name":  "Minyak Goreng 1 L",
-                                               "price":  19500,
-                                               "quantity":  1
-                                           },
-                                           {
-                                               "productId":  "3",
-                                               "name":  "Tepung Terigu 1 kg",
-                                               "price":  13500,
-                                               "quantity":  1
-                                           },
-                                           {
-                                               "productId":  "1",
-                                               "name":  "Beras Pandan Wangi 5 kg",
-                                               "price":  74500,
-                                               "quantity":  1
-                                           }
-                                       ],
-                             "total":  131500,
-                             "id":  "oYGVfCAFJAQ"
-                         }
-                     ],
-    "branches":  [
-                     {
-                         "id":  "1",
-                         "name":  "Cabang Pusat (Ngagel)",
-                         "address":  "Jl. Ngagel Jaya Selatan No. 12, Surabaya",
-                         "openHours":  "Senin-Sabtu 07.00-21.00",
-                         "lat":  -7.2899,
-                         "lng":  112.75
-                     },
-                     {
-                         "id":  "2",
-                         "name":  "Cabang Rungkut",
-                         "address":  "Jl. Rungkut Madya No. 45, Surabaya",
-                         "openHours":  "Senin-Minggu 07.00-20.00",
-                         "lat":  -7.33,
-                         "lng":  112.772
-                     },
-                     {
-                         "id":  "3",
-                         "name":  "Cabang Darmo",
-                         "address":  "Jl. Darmo Permai Selatan No. 8, Surabaya",
-                         "openHours":  "Senin-Sabtu 08.00-21.00",
-                         "lat":  -7.2847,
-                         "lng":  112.6797
-                     }
-                 ],
-    "$schema":  "./node_modules/json-server/schema.json"
+  "products": [
+    {
+      "id": "1",
+      "name": "Beras Pandan Wangi 5 kg",
+      "category": "Beras & Tepung",
+      "buyPrice": 68000,
+      "sellPrice": 74500,
+      "stock": 22,
+      "image": "assets/produk/1.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Beras Premium 10 kg",
+      "category": "Beras & Tepung",
+      "buyPrice": 135000,
+      "sellPrice": 148000,
+      "stock": 4,
+      "image": "assets/produk/2.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Tepung Terigu 1 kg",
+      "category": "Beras & Tepung",
+      "buyPrice": 11500,
+      "sellPrice": 13500,
+      "stock": 39,
+      "image": "assets/produk/3.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Minyak Goreng 2 L",
+      "category": "Minyak & Bumbu",
+      "buyPrice": 38000,
+      "sellPrice": 42500,
+      "stock": 0,
+      "image": "assets/produk/4.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Minyak Goreng 1 L",
+      "category": "Minyak & Bumbu",
+      "buyPrice": 17000,
+      "sellPrice": 19500,
+      "stock": 17,
+      "image": "assets/produk/5.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Kecap Manis 520 ml",
+      "category": "Minyak & Bumbu",
+      "buyPrice": 21500,
+      "sellPrice": 24000,
+      "stock": 11,
+      "image": "assets/produk/6.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Garam Dapur 250 g",
+      "category": "Minyak & Bumbu",
+      "buyPrice": 2500,
+      "sellPrice": 3500,
+      "stock": 85,
+      "image": "assets/produk/7.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Gula Pasir 1 kg",
+      "category": "Gula & Susu",
+      "buyPrice": 16000,
+      "sellPrice": 18000,
+      "stock": 30,
+      "image": "assets/produk/8.jpg"
+    },
+    {
+      "id": "9",
+      "name": "Susu Kental Manis 370 g",
+      "category": "Gula & Susu",
+      "buyPrice": 12500,
+      "sellPrice": 14500,
+      "stock": 0,
+      "image": "assets/produk/9.jpg"
+    },
+    {
+      "id": "10",
+      "name": "Teh Celup 25 kantong",
+      "category": "Minuman",
+      "buyPrice": 6000,
+      "sellPrice": 7500,
+      "stock": 55,
+      "image": "assets/produk/10.jpg"
+    },
+    {
+      "id": "11",
+      "name": "Kopi Bubuk 165 g",
+      "category": "Minuman",
+      "buyPrice": 11000,
+      "sellPrice": 13000,
+      "stock": 22,
+      "image": "assets/produk/11.jpg"
+    },
+    {
+      "id": "12",
+      "name": "Mi Instan Goreng",
+      "category": "Mi Instan",
+      "buyPrice": 2900,
+      "sellPrice": 3500,
+      "stock": 200,
+      "image": "assets/produk/12.jpg"
+    }
+  ],
+  "transactions": [
+    {
+      "date": "2026-12-13T21:34:29.173Z",
+      "cashier": {
+        "id": 1,
+        "name": "Kasir Utama",
+        "branch": "Toko Makmur Jaya"
+      },
+      "customer": {
+        "name": "Pelanggan Umum",
+        "phone": ""
+      },
+      "items": [
+        {
+          "productId": "6",
+          "name": "Kecap Manis 520 ml",
+          "price": 24000,
+          "quantity": 1
+        },
+        {
+          "productId": "5",
+          "name": "Minyak Goreng 1 L",
+          "price": 19500,
+          "quantity": 1
+        },
+        {
+          "productId": "3",
+          "name": "Tepung Terigu 1 kg",
+          "price": 13500,
+          "quantity": 1
+        },
+        {
+          "productId": "1",
+          "name": "Beras Pandan Wangi 5 kg",
+          "price": 74500,
+          "quantity": 1
+        }
+      ],
+      "total": 131500,
+      "id": "oYGVfCAFJAQ"
+    },
+    {
+      "date": "2026-12-13T23:06:58.340Z",
+      "cashier": {
+        "id": 1,
+        "name": "Kasir Utama",
+        "branch": "Toko Makmur Jaya"
+      },
+      "customer": {
+        "name": "Pelanggan Umum",
+        "phone": ""
+      },
+      "items": [
+        {
+          "productId": "2",
+          "name": "Beras Premium 10 kg",
+          "price": 148000,
+          "quantity": 2
+        },
+        {
+          "productId": "1",
+          "name": "Beras Pandan Wangi 5 kg",
+          "price": 74500,
+          "quantity": 1
+        }
+      ],
+      "total": 370500,
+      "id": "6Lw6787154c"
+    }
+  ],
+  "branches": [
+    {
+      "id": "1",
+      "name": "Cabang Pusat (Ngagel)",
+      "address": "Jl. Ngagel Jaya Selatan No. 12, Surabaya",
+      "openHours": "Senin-Sabtu 07.00-21.00",
+      "lat": -7.2899,
+      "lng": 112.75
+    },
+    {
+      "id": "2",
+      "name": "Cabang Rungkut",
+      "address": "Jl. Rungkut Madya No. 45, Surabaya",
+      "openHours": "Senin-Minggu 07.00-20.00",
+      "lat": -7.33,
+      "lng": 112.772
+    },
+    {
+      "id": "3",
+      "name": "Cabang Darmo",
+      "address": "Jl. Darmo Permai Selatan No. 8, Surabaya",
+      "openHours": "Senin-Sabtu 08.00-21.00",
+      "lat": -7.2847,
+      "lng": 112.6797
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
