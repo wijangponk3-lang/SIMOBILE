@@ -1,26 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
   <meta charset="utf-8" />
-  <title>Ionic App</title>
-
+  <title>SIMOBILE - Kasir Toko Makmur Jaya</title>
   <base href="/" />
-
-  <meta name="color-scheme" content="light dark" />
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />
+  <meta name="theme-color" content="#059669" />
 
-  <link rel="icon" type="image/png" href="assets/icon/favicon.png" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-72x72.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SIMOBILE" />
 
-  <!-- add to homescreen for ios -->
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <script>
+    // Dibuka dalam keadaan offline dan data produk belum pernah tersimpan: tampilkan halaman fallback.
+    // Penanda 'simobile_has_cache' diisi IndexedDbService setelah data produk berhasil disimpan.
+    try {
+      if (!navigator.onLine && !localStorage.getItem('simobile_has_cache')) {
+        location.replace('assets/offline.html');
+      }
+    } catch (e) { /* localStorage tidak tersedia: lanjutkan seperti biasa */ }
+  </script>
+
+  <style>
+    /* Splash screen yang tampil sebentar saat aplikasi dibuka, lalu memudar dengan sendirinya */
+    #splash {
+      position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; text-align: center;
+      background: #059669; color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      animation: splash-out 0.45s ease 1.2s forwards;
+    }
+    #splash img { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+    #splash h1 { margin: 18px 0 4px; font-size: 26px; letter-spacing: 1px; }
+    #splash p { margin: 0; font-size: 14px; opacity: 0.85; }
+    @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+  </style>
 </head>
-
 <body>
+  <div id="splash">
+    <div>
+      <img src="assets/icons/icon-192x192.png" alt="" />
+      <h1>SIMOBILE</h1>
+      <p>Toko Makmur Jaya</p>
+    </div>
+  </div>
   <app-root></app-root>
+  <noscript>Aktifkan JavaScript untuk memakai aplikasi ini.</noscript>
 </body>
-
 </html>

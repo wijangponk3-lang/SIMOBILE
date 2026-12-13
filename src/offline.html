@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#059669">
+  <title>SIMOBILE - Offline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px; display: grid; place-items: center; text-align: center;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f3f6f4; color: #0f172a;
+    }
+    .card { width: 100%; max-width: 380px; padding: 32px 24px; background: #fff; border-radius: 20px; border-top: 6px solid #f59e0b; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12); }
+    .icon { width: 76px; height: 76px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 22px; background: #059669; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0 0 20px; line-height: 1.5; color: #475569; }
+    button { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #059669; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+    #msg { margin: 14px 0 0; font-size: 13px; color: #b45309; min-height: 1.2em; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b1410; color: #e6efe9; }
+      .card { background: #13201a; }
+      p { color: #93a79c; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+        <path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16.1a5 5 0 0 1 6 0M3 3l18 18"/>
+        <circle cx="12" cy="19.5" r="1" fill="#fff"/>
+      </svg>
+    </div>
+    <h1>Anda sedang offline</h1>
+    <p>SIMOBILE belum punya data tersimpan di perangkat ini. Sambungkan internet sekali untuk memuat daftar produk. Setelah itu aplikasi bisa dipakai tanpa internet.</p>
+    <button id="retry">Coba lagi</button>
+    <p id="msg"></p>
+  </main>
+  <script>
+    // Begitu internet menyala, kembali ke aplikasi secara otomatis
+    window.addEventListener('online', function () { location.replace('../'); });
+    document.getElementById('retry').addEventListener('click', function () {
+      if (navigator.onLine) { location.replace('../'); }
+      else { document.getElementById('msg').textContent = 'Masih offline. Periksa koneksi internet Anda.'; }
+    });
+  </script>
+</body>
+</html>
