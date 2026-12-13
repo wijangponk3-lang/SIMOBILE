@@ -21,12 +21,16 @@ export class IndexedDbService extends Dexie {
     return this.products.get(id);
   }
 
-  /** Ganti seluruh cache dengan data terbaru dari server, jadi produk yang sudah dihapus di server ikut hilang */
+  /**
+   * Ganti isi cache dengan data terbaru dari server: simpan data baru dulu, lalu hapus produk yang sudah tidak ada di server.
+   * Sengaja tanpa this.transaction(): transaksi Dexie dengan async/await bermasalah di Angular + zone.js
+   * (error "Transaction committed too early").
+   */
   async replaceProducts(list: Product[]): Promise<void> {
-    await this.transaction('rw', this.products, async () => {
-      await this.products.clear();
-      await this.products.bulkPut(list);
-    });
+    await this.products.bulkPut(list);
+    const aktif = new Set(list.map(p => p.id));
+    const lama = (await this.products.toCollection().primaryKeys()).filter(id => !aktif.has(id));
+    await this.products.bulkDelete(lama);
   }
 
   async saveProduct(product: Product): Promise<void> {

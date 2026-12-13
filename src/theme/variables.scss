@@ -1,39 +1,65 @@
-/* Tema SIMOBILE: hijau (primary) dan kuning (secondary), dibuat dengan Ionic Color Generator */
+/* Palet SIMOBILE: emerald (primary) dan amber (secondary), dibuat dengan Ionic Color Generator */
 :root {
-  --ion-color-primary: #2f9e44;
-  --ion-color-primary-rgb: 47, 158, 68;
+  --ion-color-primary: #059669;
+  --ion-color-primary-rgb: 5, 150, 105;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #298b3c;
-  --ion-color-primary-tint: #44a857;
+  --ion-color-primary-shade: #04845c;
+  --ion-color-primary-tint: #1ea078;
 
-  --ion-color-secondary: #fcc419;
-  --ion-color-secondary-rgb: 252, 196, 25;
-  --ion-color-secondary-contrast: #000000;
-  --ion-color-secondary-contrast-rgb: 0, 0, 0;
-  --ion-color-secondary-shade: #deac16;
-  --ion-color-secondary-tint: #fcca30;
+  --ion-color-secondary: #f59e0b;
+  --ion-color-secondary-rgb: 245, 158, 11;
+  --ion-color-secondary-contrast: #1f2937;
+  --ion-color-secondary-contrast-rgb: 31, 41, 55;
+  --ion-color-secondary-shade: #d88b0a;
+  --ion-color-secondary-tint: #f6a823;
 
-  --ion-background-color: #f6faf3;
-  --ion-background-color-rgb: 246, 250, 243;
+  /* Token desain milik aplikasi, dipakai di theme/app-ui.scss */
+  --app-radius: 16px;
+  --app-surface: #ffffff;
+  --app-surface-2: #eef3f0;
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-muted: #64748b;
+  --app-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --app-header-bg: linear-gradient(135deg, #047857, #059669 55%, #10b981);
+  --app-header-fg: #ffffff;
+  --app-hero-bg: linear-gradient(135deg, #047857, #059669 55%, #10b981);
+
+  /* Pengaturan Ionic yang mengikuti token di atas */
+  --ion-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ion-background-color: #f3f6f4;
+  --ion-background-color-rgb: 243, 246, 244;
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
+  --ion-item-background: var(--app-surface);
+  --ion-card-background: var(--app-surface);
+  --ion-tab-bar-background: var(--app-surface);
+  --ion-border-color: var(--app-border);
+  color-scheme: light;
 }
 
-/* Mode gelap: hijau dibuat lebih terang. "html:root" dipakai agar menang dari palet bawaan Ionic */
+/* Mode gelap: aktif saat ThemeService memasang class "ion-palette-dark" di <html>.
+   "html:root" dipakai agar menang dari palet gelap bawaan Ionic. */
 html:root.ion-palette-dark {
-  --ion-color-primary: #51cf66;
-  --ion-color-primary-rgb: 81, 207, 102;
-  --ion-color-primary-contrast: #000000;
-  --ion-color-primary-contrast-rgb: 0, 0, 0;
-  --ion-color-primary-shade: #47b65a;
-  --ion-color-primary-tint: #62d475;
+  --ion-color-primary: #34d399;
+  --ion-color-primary-rgb: 52, 211, 153;
+  --ion-color-primary-contrast: #022c22;
+  --ion-color-primary-contrast-rgb: 2, 44, 34;
+  --ion-color-primary-shade: #2eba87;
+  --ion-color-primary-tint: #48d7a3;
 
-  --ion-background-color: #0f1a12;
-  --ion-background-color-rgb: 15, 26, 18;
-  --ion-item-background: #17251b;
+  --app-surface: #13201a;
+  --app-surface-2: #1b2b23;
+  --app-border: rgba(255, 255, 255, 0.09);
+  --app-muted: #93a79c;
+  --app-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --app-header-bg: #0f1b15;
+  --app-header-fg: #e6efe9;
+  --app-hero-bg: linear-gradient(135deg, #065f46, #047857);
+
+  --ion-background-color: #0b1410;
+  --ion-background-color-rgb: 11, 20, 16;
+  --ion-text-color: #e6efe9;
+  --ion-text-color-rgb: 230, 239, 233;
+  color-scheme: dark;
 }
-
-/* Gaya komponen Ionic dibuat sendiri */
-ion-button { --border-radius: 12px; text-transform: none; font-weight: 600; }
-ion-card { border-radius: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
-ion-toolbar { --border-width: 0; }
-ion-tab-bar { --border: 0; border-top: 3px solid var(--ion-color-secondary); }

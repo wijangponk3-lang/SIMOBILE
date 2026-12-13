@@ -1,0 +1,108 @@
+/* Gaya bersama seluruh halaman. Warna selalu memakai token di variables.scss, jadi otomatis ikut mode gelap. */
+
+/* ===== Header, tab bar, dan menu samping ===== */
+ion-header ion-toolbar {
+  --background: var(--app-header-bg);
+  --color: var(--app-header-fg);
+  --border-width: 0;
+}
+ion-header ion-title { font-weight: 700; }
+ion-header ion-button, ion-header ion-menu-button, ion-header ion-back-button { --color: var(--app-header-fg); }
+ion-header.header-md::after { display: none; }
+
+ion-tab-bar {
+  --background: var(--app-surface);
+  --color: var(--app-muted);
+  --color-selected: var(--ion-color-primary);
+  --border: 1px solid var(--app-border);
+  height: 62px;
+}
+ion-tab-button { font-size: 11px; font-weight: 600; --padding-start: 0; --padding-end: 0; }
+ion-tab-button ion-icon { font-size: 22px; }
+
+.menu-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 28px 16px 20px;
+  background: var(--app-hero-bg); color: #fff;
+}
+.menu-brand .logo {
+  width: 46px; height: 46px; border-radius: 14px; font-size: 24px;
+  display: grid; place-items: center; background: rgba(255, 255, 255, 0.2);
+}
+.menu-brand strong { display: block; font-size: 16px; }
+.menu-brand span { font-size: 12px; opacity: 0.85; }
+.menu-list { padding: 12px 0; background: transparent; }
+.menu-list ion-item { --background: transparent; --border-radius: 12px; margin: 2px 12px; font-weight: 600; }
+.menu-list ion-icon { color: var(--ion-color-primary); }
+.menu-list .logout ion-icon { color: #dc2626; }
+
+/* ===== Komponen umum ===== */
+ion-button { --border-radius: 12px; text-transform: none; font-weight: 600; letter-spacing: 0; }
+ion-item { --background: var(--app-surface); --border-color: var(--app-border); }
+ion-searchbar { --background: var(--app-surface); --border-radius: 14px; --box-shadow: var(--app-shadow); padding: 12px 16px 4px; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* ===== Dashboard ===== */
+.hero {
+  margin-bottom: 16px; padding: 22px 20px; border-radius: var(--app-radius);
+  background: var(--app-hero-bg); color: #fff; box-shadow: var(--app-shadow);
+}
+.hero p { margin: 0; font-size: 13px; opacity: 0.85; }
+.hero h1 { margin: 4px 0; font-size: 24px; font-weight: 800; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 768px) { .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.stat-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px;
+  background: var(--app-surface); border: 1px solid var(--app-border);
+  border-radius: var(--app-radius); box-shadow: var(--app-shadow);
+}
+.stat-icon {
+  width: 42px; height: 42px; border-radius: 12px; font-size: 22px;
+  display: grid; place-items: center;
+  background: rgba(var(--ion-color-primary-rgb), 0.12); color: var(--ion-color-primary);
+}
+.stat-icon.amber { background: rgba(var(--ion-color-secondary-rgb), 0.18); color: var(--ion-color-secondary-shade); }
+.stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--app-muted); }
+.stat-value { font-size: 26px; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.stat-value.small { font-size: 17px; line-height: 1.3; }
+.stat-note { font-size: 12px; color: var(--app-muted); }
+
+/* ===== Katalog produk ===== */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 12px; scrollbar-width: none; }
+.chip {
+  flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--app-border); background: var(--app-surface); color: var(--ion-text-color);
+}
+.chip.active { background: var(--ion-color-primary); border-color: transparent; color: var(--ion-color-primary-contrast); }
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 4px 16px 96px; }
+@media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.product-card {
+  display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+  background: var(--app-surface); border: 1px solid var(--app-border);
+  border-radius: var(--app-radius); box-shadow: var(--app-shadow);
+}
+.product-thumb { position: relative; aspect-ratio: 4 / 3; background: var(--app-surface-2); }
+.product-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.badge {
+  position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
+}
+.badge.warn { background: var(--ion-color-secondary); color: var(--ion-color-secondary-contrast); }
+.badge.danger { background: #dc2626; color: #fff; }
+.product-info { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 10px 12px 12px; }
+.product-cat { font-size: 11px; font-weight: 600; color: var(--app-muted); }
+.product-info h3 { margin: 0; min-height: 2.6em; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.price { font-size: 15px; font-weight: 800; color: var(--ion-color-primary); }
+.add-btn {
+  display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 12px; cursor: pointer;
+  font-size: 20px; background: var(--ion-color-primary); color: var(--ion-color-primary-contrast);
+}
+.add-btn:disabled { background: var(--app-surface-2); color: var(--app-muted); cursor: not-allowed; }
+.empty { padding: 48px 24px; text-align: center; color: var(--app-muted); }
+
+/* Efek masuk yang ringan */
+.stat-card, .product-card { animation: rise 0.35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .stat-card, .product-card { animation: none; } }

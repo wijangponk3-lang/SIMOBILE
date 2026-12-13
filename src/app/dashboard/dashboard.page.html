@@ -1,9 +1,40 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Dashboard</ion-title></ion-toolbar></ion-header>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content>
-  <ion-card><ion-card-header><ion-card-subtitle>Jumlah produk</ion-card-subtitle>
-    <ion-card-title>{{produkService.produks.length}}</ion-card-title></ion-card-header></ion-card>
-  <ion-card><ion-card-header><ion-card-subtitle>Transaksi hari ini</ion-card-subtitle>
-    <ion-card-title>{{transaksiService.hariIni().length}}</ion-card-title></ion-card-header></ion-card>
-  <ion-card color="secondary"><ion-card-header><ion-card-subtitle>Produk terlaris hari ini</ion-card-subtitle>
-    <ion-card-title>{{transaksiService.terlaris()}}</ion-card-title></ion-card-header></ion-card>
+  <div class="page">
+    <div class="hero">
+      <p>Selamat datang kembali</p>
+      <h1>Toko Makmur Jaya</h1>
+      <p>{{ today }}</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><ion-icon name="cube-outline"></ion-icon></div>
+        <span class="stat-label">Total Produk</span>
+        <strong class="stat-value">{{ totalProducts }}</strong>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><ion-icon name="receipt-outline"></ion-icon></div>
+        <span class="stat-label">Transaksi Hari Ini</span>
+        <strong class="stat-value">{{ transactionsToday }}</strong>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><ion-icon name="cash-outline"></ion-icon></div>
+        <span class="stat-label">Pendapatan Hari Ini</span>
+        <strong class="stat-value small">{{ rupiah(revenueToday) }}</strong>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><ion-icon name="trophy-outline"></ion-icon></div>
+        <span class="stat-label">Produk Terlaris</span>
+        <strong class="stat-value small">{{ bestSeller }}</strong>
+        <span class="stat-note" *ngIf="bestSellerQty">{{ bestSellerQty }} terjual</span>
+      </div>
+    </div>
+  </div>
 </ion-content>

@@ -1,11 +1,50 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Produk</ion-title><ion-buttons slot="end"><ion-button routerLink="/keranjang"><ion-icon name="cart" slot="icon-only"></ion-icon></ion-button></ion-buttons></ion-toolbar></ion-header>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Produk</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/keranjang">
+        <ion-icon name="cart-outline" slot="icon-only"></ion-icon>
+        <ion-badge color="secondary" *ngIf="cart.count()">{{ cart.count() }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content>
-  <ion-searchbar placeholder="Cari nama barang" [(ngModel)]="kata"></ion-searchbar>
-  <ion-list>
-    <ion-item *ngFor="let p of produkService.cari(kata)" routerLink="/produk/{{p.id}}">
-      <ion-label><h2>{{p.nama}}</h2><p>{{p.kategori}}, stok {{p.stok}}</p></ion-label>
-      <ion-note slot="end">Rp {{p.hargaJual | number}}</ion-note>
-    </ion-item>
-  </ion-list>
-  <p class="ion-padding" *ngIf="produkService.cari(kata).length === 0">Barang tidak ditemukan.</p>
+  <ion-searchbar placeholder="Cari nama barang" [(ngModel)]="keyword"></ion-searchbar>
+
+  <div class="chips">
+    <button class="chip" *ngFor="let c of categories" [class.active]="c === category" (click)="category = c">{{ c }}</button>
+  </div>
+
+  <div class="product-grid">
+    <article class="product-card" *ngFor="let p of filtered" [routerLink]="['/produk', p.id]">
+      <div class="product-thumb">
+        <img [src]="p.image || placeholder" [alt]="p.name" loading="lazy">
+        <span class="badge" [class.warn]="p.stock > 0 && p.stock <= 10" [class.danger]="p.stock === 0">
+          {{ p.stock === 0 ? 'Stok habis' : 'Stok ' + p.stock }}
+        </span>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">{{ p.category }}</span>
+        <h3>{{ p.name }}</h3>
+        <div class="product-bottom">
+          <strong class="price">{{ rupiah(p.sellPrice) }}</strong>
+          <button class="add-btn" aria-label="Tambah ke keranjang" [disabled]="p.stock === 0" (click)="addToCart(p, $event)">
+            <ion-icon name="add"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" *ngIf="!filtered.length">
+    <ion-icon name="search-outline" style="font-size: 40px"></ion-icon>
+    <p>Barang tidak ditemukan.</p>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/produk-form" aria-label="Tambah produk"><ion-icon name="add"></ion-icon></ion-fab-button>
+  </ion-fab>
 </ion-content>

@@ -13,6 +13,9 @@
 /* Mode gelap lewat class "ion-palette-dark" di <html>, diatur oleh ThemeService */
 @import "@ionic/angular/css/palettes/dark.class.css";
 
-/* Peta Leaflet: CSS bawaan, lalu tampilan yang disesuaikan dengan tema hijau-kuning */
+/* Peta Leaflet */
 @import "leaflet/dist/leaflet.css";
+
+/* Gaya aplikasi */
+@import "./theme/app-ui.scss";
 @import "./theme/leaflet-theme.scss";
