@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController, MenuController } from '@ionic/angular/lazy';
+import { AlertController } from '@ionic/angular';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
 import { SyncService } from './services/sync.service';
 import { ThemeService } from './services/theme.service';
@@ -10,28 +10,49 @@ import { ThemeService } from './services/theme.service';
   templateUrl: 'app.component.html',
   standalone: false
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
+  isMenuOpen = false;
+
+  private handleGlobalClick = (event: Event) => {
+    const target = event.target as HTMLElement | null;
+    const path = event.composedPath ? event.composedPath() : [];
+    const clickedMenuBtn =
+      !!target?.closest?.('ion-menu-button') ||
+      path.some((el: any) => el?.tagName === 'ION-MENU-BUTTON');
+
+    if (clickedMenuBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.ngZone.run(() => {
+        this.isMenuOpen = !this.isMenuOpen;
+      });
+    }
+  };
+
   constructor(
     private theme: ThemeService,
     private sync: SyncService,
     private alertCtrl: AlertController,
-    private menuCtrl: MenuController,
-    private router: Router
+    private router: Router,
+    private ngZone: NgZone
   ) {
     defineCustomElements(window);
   }
 
-  async openMenu() {
-    await this.menuCtrl.open();
+  ngOnInit() {
+    window.addEventListener('click', this.handleGlobalClick, true);
   }
 
-  async goTo(path: string) {
-    await this.router.navigateByUrl(path);
-    await this.menuCtrl.close();
+  ngOnDestroy() {
+    window.removeEventListener('click', this.handleGlobalClick, true);
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
   }
 
   async logout() {
-    await this.menuCtrl.close();
+    this.closeMenu();
     const alert = await this.alertCtrl.create({
       header: 'Keluar',
       message: 'Yakin ingin keluar dari SIMOBILE?',
