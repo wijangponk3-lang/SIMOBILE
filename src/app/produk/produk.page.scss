@@ -1,0 +1,97 @@
+/* Kotak Pencarian Modern */
+.search-wrapper {
+  padding: 14px 16px 6px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+.search-icon {
+  font-size: 19px;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ion-text-color);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: var(--app-muted);
+}
+
+.search-clear {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-muted);
+  font-size: 19px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.search-clear:hover {
+  color: #ef4444;
+}
+
+/* Tombol Floating Tambah Produk di pojok kanan bawah */
+.fab-add-product {
+  position: fixed;
+  right: 18px;
+  bottom: 82px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.fab-add-product ion-icon {
+  font-size: 21px;
+}
+
+.fab-add-product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.45);
+}
+
+.fab-add-product:active {
+  transform: scale(0.97);
+}

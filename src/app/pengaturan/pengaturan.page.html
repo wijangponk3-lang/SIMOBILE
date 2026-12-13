@@ -1,9 +1,66 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Pengaturan</ion-title></ion-toolbar></ion-header>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Pengaturan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content>
-  <ion-list>
-    <ion-item>
-      <ion-icon name="moon" slot="start"></ion-icon>
-      <ion-toggle [checked]="theme.isDark" (ionChange)="theme.setDark($event.detail.checked)" justify="space-between">Mode Gelap</ion-toggle>
-    </ion-item>
-  </ion-list>
+  <div class="page settings-page">
+    <!-- Pengaturan Tampilan -->
+    <div class="settings-card">
+      <h3 class="settings-heading">Tampilan & Tema</h3>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <ion-icon [name]="theme.isDark ? 'moon' : 'sunny'"></ion-icon>
+          </div>
+          <div class="setting-text">
+            <strong>Mode Gelap (Dark Mode)</strong>
+            <span>{{ theme.isDark ? 'Aktif — nyaman untuk layar redup' : 'Nonaktif — tampilan terang standar' }}</span>
+          </div>
+        </div>
+
+        <label class="toggle-switch" aria-label="Aktifkan Mode Gelap">
+          <input type="checkbox" [checked]="theme.isDark" (change)="onToggleDark($event)" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Pengaturan Sistem & Data -->
+    <div class="settings-card">
+      <h3 class="settings-heading">Data & Penyimpanan</h3>
+
+      <div class="setting-item">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <ion-icon name="trash-bin-outline"></ion-icon>
+          </div>
+          <div class="setting-text">
+            <strong>Bersihkan Cache Keranjang</strong>
+            <span>Hapus sementara isi keranjang yang tersimpan di perangkat</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline-sm" (click)="clearCartCache()">Bersihkan</button>
+      </div>
+
+      <a routerLink="/tentang" class="setting-item link-item">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <ion-icon name="information-circle-outline"></ion-icon>
+          </div>
+          <div class="setting-text">
+            <strong>Tentang SIMOBILE</strong>
+            <span>Informasi aplikasi kasir Toko Makmur Jaya</span>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+      </a>
+    </div>
+  </div>
 </ion-content>

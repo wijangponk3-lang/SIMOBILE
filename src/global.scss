@@ -24,15 +24,17 @@
   pointer-events: none !important;
 }
 
-/* Header: tombol menu (≡) dan badge judul halaman sejajar dalam satu baris */
+/* =========================================================
+   1. HEADER, TOMBOL MENU/BACK, JUDUL BADGE & TOMBOL KERANJANG
+   ========================================================= */
 ion-header ion-toolbar {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   gap: 10px !important;
-  min-height: 58px !important;
-  --min-height: 58px;
+  min-height: 60px !important;
+  --min-height: 60px;
   padding: 8px 14px !important;
   --padding-start: 14px;
   --padding-end: 14px;
@@ -55,55 +57,6 @@ ion-header ion-toolbar ion-buttons[slot="start"] {
   order: 1 !important;
 }
 
-ion-header ion-toolbar ion-buttons[slot="end"] {
-  display: inline-flex !important;
-  align-items: center !important;
-  margin-left: auto !important;
-  flex: 0 0 auto !important;
-  order: 3 !important;
-}
-
-/* Tombol drawer (≡) hijau emerald */
-ion-menu-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  min-height: 40px !important;
-  border-radius: 12px !important;
-  background: rgba(16, 185, 129, 0.14) !important;
-  border: 1px solid rgba(16, 185, 129, 0.35) !important;
-  color: #10b981 !important;
-  --color: #10b981 !important;
-  --background: transparent !important;
-  --border-radius: 12px !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  cursor: pointer !important;
-  transition: background 0.2s ease;
-}
-
-ion-menu-button:hover {
-  background: rgba(16, 185, 129, 0.24) !important;
-}
-
-ion-menu-button::part(native),
-ion-menu-button button {
-  background: transparent !important;
-  border: none !important;
-  color: #10b981 !important;
-  width: 100% !important;
-  height: 100% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  pointer-events: auto !important;
-}
-
-/* Highlight badge untuk penanda judul halaman */
 ion-header ion-toolbar ion-title {
   position: static !important;
   display: inline-flex !important;
@@ -124,14 +77,6 @@ ion-header ion-toolbar ion-title {
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.14);
 }
 
-html:not(.ion-palette-dark) ion-menu-button,
-html:not(.ion-palette-dark) ion-menu-button::part(native),
-html:not(.ion-palette-dark) ion-menu-button button,
-html:not(.ion-palette-dark) ion-header ion-toolbar ion-title {
-  color: #047857 !important;
-  --color: #047857 !important;
-}
-
 ion-header ion-toolbar ion-title::before {
   content: "";
   display: inline-block;
@@ -143,7 +88,213 @@ ion-header ion-toolbar ion-title::before {
   box-shadow: 0 0 8px #10b981;
 }
 
-/* Drawer samping kiri native (selalu tampil penuh tanpa terhalang Shadow DOM) */
+ion-header ion-toolbar ion-buttons[slot="end"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+  order: 3 !important;
+}
+
+/* Tombol Drawer (≡) dan Tombol Back (←) di Header */
+ion-menu-button,
+ion-back-button,
+.header-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 12px !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  color: #10b981 !important;
+  --color: #10b981 !important;
+  --background: transparent !important;
+  --border-radius: 12px !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+ion-menu-button:hover,
+ion-back-button:hover,
+.header-icon-btn:hover {
+  background: rgba(16, 185, 129, 0.24) !important;
+}
+
+ion-menu-button::part(native),
+ion-menu-button button,
+ion-back-button::part(native),
+ion-back-button button {
+  background: transparent !important;
+  border: none !important;
+  color: #10b981 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+/* Tombol aksi kanan header (contoh: Keranjang 🛒 1 di halaman Produk) */
+ion-header ion-toolbar ion-buttons[slot="end"] ion-button,
+ion-header ion-toolbar ion-buttons[slot="end"] a,
+ion-header ion-toolbar ion-buttons[slot="end"] button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  background: rgba(16, 185, 129, 0.15) !important;
+  border: 1px solid rgba(16, 185, 129, 0.38) !important;
+  color: #10b981 !important;
+  --color: #10b981 !important;
+  --background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+ion-header ion-toolbar ion-buttons[slot="end"] ion-button:hover,
+ion-header ion-toolbar ion-buttons[slot="end"] a:hover,
+ion-header ion-toolbar ion-buttons[slot="end"] button:hover {
+  background: rgba(16, 185, 129, 0.26) !important;
+  transform: translateY(-1px);
+}
+
+ion-header ion-toolbar ion-buttons[slot="end"] a,
+ion-header ion-toolbar ion-buttons[slot="end"] a:visited,
+ion-header ion-toolbar ion-buttons[slot="end"] ion-button::part(native) {
+  color: #10b981 !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+ion-header ion-toolbar ion-buttons[slot="end"] ion-icon {
+  font-size: 19px !important;
+  color: #10b981 !important;
+}
+
+ion-header ion-toolbar ion-buttons[slot="end"] ion-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #10b981 !important;
+  color: #042f2e !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1;
+}
+
+html:not(.ion-palette-dark) ion-menu-button,
+html:not(.ion-palette-dark) ion-back-button,
+html:not(.ion-palette-dark) .header-icon-btn,
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-title,
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] ion-button,
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] a {
+  color: #047857 !important;
+  --color: #047857 !important;
+}
+
+/* =========================================================
+   2. GAYA STANDAR SEMUA ION-BUTTON AGAR TIDAK ABU-ABU MENTAH
+   ========================================================= */
+ion-content ion-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px !important;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  --background: linear-gradient(135deg, #10b981, #059669);
+  --color: #ffffff;
+  --border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+ion-content ion-button::part(native),
+ion-content ion-button button {
+  background: transparent !important;
+  border: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+ion-content ion-button[expand="block"] {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 48px;
+}
+
+ion-content ion-button[fill="outline"] {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border: 1px solid rgba(16, 185, 129, 0.45) !important;
+  color: #10b981 !important;
+  box-shadow: none !important;
+}
+
+ion-content ion-button[fill="clear"] {
+  background: transparent !important;
+  border: none !important;
+  color: #10b981 !important;
+  box-shadow: none !important;
+}
+
+ion-content ion-button[color="danger"] {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  color: #ef4444 !important;
+  box-shadow: none !important;
+}
+
+ion-content ion-button[disabled="true"],
+ion-content ion-button.button-disabled {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   3. DRAWER SAMPING KIRI NATIVE
+   ========================================================= */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -249,7 +400,9 @@ ion-header ion-toolbar ion-title::before {
   color: #ef4444;
 }
 
-/* Layout utama & Navigasi Bawah */
+/* =========================================================
+   4. LAYOUT UTAMA & NAVIGASI BAWAH
+   ========================================================= */
 #main-content > ion-router-outlet {
   position: relative;
   flex: 1 1 auto;
@@ -312,4 +465,4 @@ ion-header ion-toolbar ion-title::before {
   height: 3px;
   border-radius: 0 0 4px 4px;
   background: #10b981;
-}   
+}

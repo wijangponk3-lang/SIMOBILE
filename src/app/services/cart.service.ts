@@ -10,6 +10,11 @@ const STORAGE_KEY = 'simobile_cart';
 export class CartService {
   items: CartItem[] = this.load();
 
+  /** Muat ulang isi keranjang dari localStorage */
+  reload() {
+    this.items = this.load();
+  }
+
   /** Tambah 1 produk. Mengembalikan false jika jumlah di keranjang sudah sama dengan stok. */
   add(product: Product): boolean {
     const item = this.items.find(i => i.productId === product.id);
@@ -17,10 +22,37 @@ export class CartService {
     if (item) {
       item.quantity++;
     } else {
-      this.items.push({ productId: product.id, name: product.name, price: product.sellPrice, stock: product.stock, quantity: 1 });
+      this.items.push({
+        productId: product.id,
+        name: product.name,
+        price: product.sellPrice,
+        stock: product.stock,
+        quantity: 1
+      });
     }
     this.save();
     return true;
+  }
+
+  /** Tambah 1 kuantitas item yang sudah ada di keranjang */
+  increment(productId: number): boolean {
+    const item = this.items.find(i => i.productId === productId);
+    if (!item || item.quantity >= item.stock) return false;
+    item.quantity++;
+    this.save();
+    return true;
+  }
+
+  /** Kurangi 1 kuantitas item; jika menjadi 0, hapus dari keranjang */
+  decrement(productId: number) {
+    const item = this.items.find(i => i.productId === productId);
+    if (!item) return;
+    if (item.quantity > 1) {
+      item.quantity--;
+      this.save();
+    } else {
+      this.remove(productId);
+    }
   }
 
   remove(productId: number) {
@@ -43,7 +75,12 @@ export class CartService {
 
   /** Item untuk dikirim ke TransactionService (tanpa data stok) */
   toTransactionItems(): TransactionItem[] {
-    return this.items.map(i => ({ productId: i.productId, name: i.name, price: i.price, quantity: i.quantity }));
+    return this.items.map(i => ({
+      productId: i.productId,
+      name: i.name,
+      price: i.price,
+      quantity: i.quantity
+    }));
   }
 
   private save() {
@@ -59,7 +96,7 @@ export class CartService {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
       return Array.isArray(data) ? data : [];
     } catch {
-      return [];   // isi localStorage rusak: mulai dari keranjang kosong
+      return [];
     }
   }
 }

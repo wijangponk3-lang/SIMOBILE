@@ -1,5 +1,7 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { TransaksiService } from '../services/transaksi.service';
+import { Transaction } from '../models/transaction.model';
+import { TransactionService } from '../services/transaction.service';
+import { rupiah } from '../utils/format';
 
 @Component({
   selector: 'app-transaksi',
@@ -9,6 +11,22 @@ import { TransaksiService } from '../services/transaksi.service';
 })
 export class TransaksiPage {
   private cdr = inject(ChangeDetectorRef);
-  ionViewWillEnter() { this.cdr.markForCheck(); }
-  constructor(public transaksiService: TransaksiService) {}
+  rupiah = rupiah;
+
+  transactions: Transaction[] = [];
+  expandedId: number | null = null;
+
+  constructor(private transactionService: TransactionService) {}
+
+  async ionViewWillEnter() {
+    this.transactions = await this.transactionService.getAll();
+    if (this.transactions.length > 0 && this.expandedId === null) {
+      this.expandedId = this.transactions[0].id;
+    }
+    this.cdr.markForCheck();
+  }
+
+  toggleDetail(id: number) {
+    this.expandedId = this.expandedId === id ? null : id;
+  }
 }

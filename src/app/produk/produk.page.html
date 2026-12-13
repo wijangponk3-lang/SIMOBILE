@@ -12,7 +12,25 @@
 </ion-header>
 
 <ion-content>
-  <ion-searchbar placeholder="Cari nama barang" [(ngModel)]="keyword"></ion-searchbar>
+  <div class="search-wrapper">
+    <div class="search-box">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Cari nama barang..."
+        [(ngModel)]="keyword"
+        aria-label="Cari nama barang" />
+      <button
+        type="button"
+        class="search-clear"
+        *ngIf="keyword"
+        (click)="keyword = ''"
+        aria-label="Hapus pencarian">
+        <ion-icon name="close-circle"></ion-icon>
+      </button>
+    </div>
+  </div>
 
   <div class="chips">
     <button class="chip" *ngFor="let c of categories" [class.active]="c === category" (click)="category = c">{{ c }}</button>
@@ -44,7 +62,8 @@
     <p>Barang tidak ditemukan.</p>
   </div>
 
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button routerLink="/produk-form" aria-label="Tambah produk"><ion-icon name="add"></ion-icon></ion-fab-button>
-  </ion-fab>
+  <a routerLink="/produk-form" class="fab-add-product" aria-label="Tambah produk baru">
+    <ion-icon name="add-outline"></ion-icon>
+    <span>Produk</span>
+  </a>
 </ion-content>

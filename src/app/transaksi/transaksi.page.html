@@ -1,15 +1,43 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Transaksi</ion-title></ion-toolbar></ion-header>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Transaksi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content>
-  <ion-accordion-group>
-    <ion-accordion *ngFor="let t of transaksiService.riwayat" value="{{t.id}}">
-      <ion-item slot="header">
-        <ion-label><h2>Transaksi {{t.id}}</h2><p>{{t.tanggal | date:'dd/MM/yyyy HH:mm'}}</p></ion-label>
-        <ion-note slot="end">Rp {{t.total | number}}</ion-note>
-      </ion-item>
-      <div class="ion-padding" slot="content">
-        <p *ngFor="let i of t.items">{{i.nama}}: {{i.jumlah}} x Rp {{i.harga | number}}</p>
+  <div class="page" style="padding-bottom: 96px;">
+    <p class="empty" *ngIf="transactions.length === 0">Belum ada transaksi.</p>
+
+    <div *ngFor="let t of transactions"
+         (click)="toggleDetail(t.id)"
+         style="padding: 16px; margin-bottom: 12px; background: var(--app-surface); border: 1px solid var(--app-border); border-radius: var(--app-radius); box-shadow: var(--app-shadow); cursor: pointer;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        <div>
+          <strong style="display: block; font-size: 15px;">Transaksi #{{ t.id }}</strong>
+          <span style="display: block; font-size: 12px; color: var(--app-muted); margin-top: 2px;">
+            {{ t.date | date:'dd/MM/yyyy HH:mm' }} · {{ t.customer?.name || 'Pelanggan Umum' }}
+          </span>
+        </div>
+        <div style="text-align: right;">
+          <strong style="display: block; font-size: 16px; color: #10b981;">{{ rupiah(t.total) }}</strong>
+          <span style="font-size: 11px; color: var(--app-muted);">{{ t.items.length }} jenis barang</span>
+        </div>
       </div>
-    </ion-accordion>
-  </ion-accordion-group>
-  <p class="ion-padding" *ngIf="transaksiService.riwayat.length === 0">Belum ada transaksi.</p>
+
+      <div *ngIf="expandedId === t.id"
+           style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--app-border); font-size: 13px;">
+        <div *ngFor="let item of t.items"
+             style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span>{{ item.name }} ({{ item.quantity }} x {{ rupiah(item.price) }})</span>
+          <strong>{{ rupiah(item.price * item.quantity) }}</strong>
+        </div>
+        <div style="margin-top: 8px; font-size: 12px; color: var(--app-muted);">
+          Kasir: {{ t.cashier?.name || 'Kasir Utama' }}
+        </div>
+      </div>
+    </div>
+  </div>
 </ion-content>

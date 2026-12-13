@@ -1,2 +1,125 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons><ion-title>Profil</ion-title></ion-toolbar></ion-header>
-<ion-content class="ion-padding"><p>Bu Marni, pemilik Toko Makmur Jaya.</p></ion-content>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page profil-page">
+    <!-- Banner Kartu Akun Merchant ala DANA -->
+    <div class="merchant-hero">
+      <div class="merchant-top">
+        <div class="avatar-ring">
+          <span>BM</span>
+        </div>
+        <div class="merchant-identity">
+          <div class="name-row">
+            <h2>{{ ownerName }}</h2>
+            <span class="verified-badge">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              Terverifikasi
+            </span>
+          </div>
+          <p class="store-subtitle">{{ storeName }}</p>
+          <span class="merchant-id-pill">{{ merchantId }}</span>
+        </div>
+      </div>
+
+      <!-- Kartu Saldo / Omzet Kasir -->
+      <div class="wallet-card">
+        <div class="wallet-header">
+          <span class="wallet-label">Total Omzet Tercatat</span>
+          <span class="wallet-count">{{ totalTransaksi }} Transaksi</span>
+        </div>
+        <div class="wallet-amount">{{ rupiah(totalOmzet) }}</div>
+
+        <div class="quick-actions">
+          <a routerLink="/transaksi" class="qa-item">
+            <div class="qa-icon"><ion-icon name="receipt-outline"></ion-icon></div>
+            <span>Riwayat</span>
+          </a>
+          <a routerLink="/produk" class="qa-item">
+            <div class="qa-icon"><ion-icon name="cube-outline"></ion-icon></div>
+            <span>Katalog</span>
+          </a>
+          <a routerLink="/cabang" class="qa-item">
+            <div class="qa-icon"><ion-icon name="location-outline"></ion-icon></div>
+            <span>Cabang</span>
+          </a>
+          <a routerLink="/pengaturan" class="qa-item">
+            <div class="qa-icon"><ion-icon name="settings-outline"></ion-icon></div>
+            <span>Pengaturan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informasi Detail Pemilik & Toko -->
+    <div class="info-card">
+      <h3 class="card-section-title">Informasi Akun & Usaha</h3>
+
+      <div class="info-row">
+        <div class="info-icon"><ion-icon name="person-outline"></ion-icon></div>
+        <div class="info-body">
+          <span class="info-label">Nama Pemilik</span>
+          <strong class="info-value">{{ ownerName }}</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon"><ion-icon name="storefront-outline"></ion-icon></div>
+        <div class="info-body">
+          <span class="info-label">Nama Toko</span>
+          <strong class="info-value">{{ storeName }}</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+        <div class="info-body">
+          <span class="info-label">Peran Akses</span>
+          <strong class="info-value">{{ role }}</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon"><ion-icon name="call-outline"></ion-icon></div>
+        <div class="info-body">
+          <span class="info-label">Nomor Telepon</span>
+          <strong class="info-value">{{ phone }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Pengaturan & Keluar -->
+    <div class="info-card">
+      <h3 class="card-section-title">Preferensi & Aplikasi</h3>
+
+      <a routerLink="/pengaturan" class="menu-link-row">
+        <div class="info-icon"><ion-icon name="moon-outline"></ion-icon></div>
+        <div class="info-body">
+          <strong class="info-value">Tampilan & Mode Gelap</strong>
+          <span class="info-label">Atur tema terang atau gelap aplikasi</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </a>
+
+      <a routerLink="/tentang" class="menu-link-row">
+        <div class="info-icon"><ion-icon name="information-circle-outline"></ion-icon></div>
+        <div class="info-body">
+          <strong class="info-value">Tentang SIMOBILE</strong>
+          <span class="info-label">Versi aplikasi kasir Toko Makmur Jaya</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </a>
+
+      <button type="button" class="btn-logout-profil" (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        <span>Keluar dari Sesi Kasir</span>
+      </button>
+    </div>
+  </div>
+</ion-content>
