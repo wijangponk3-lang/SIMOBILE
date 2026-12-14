@@ -1,0 +1,85 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <a routerLink="/pengaturan" class="header-icon-btn" aria-label="Kembali ke Pengaturan">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+    </ion-buttons>
+    <ion-title>Foto Produk</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page foto-page">
+    <div class="summary-banner">
+      <div class="summary-top">
+        <div>
+          <h3>Kelola Foto Katalog</h3>
+          <p>{{ readyCount }} dari {{ products.length }} produk sudah memiliki foto</p>
+        </div>
+        <button
+          type="button"
+          class="filter-pill"
+          [class.active]="onlyMissing"
+          (click)="onlyMissing = !onlyMissing">
+          {{ onlyMissing ? 'Tampilkan Semua' : 'Belum Ada Foto (' + missingCount + ')' }}
+        </button>
+      </div>
+
+      <div class="progress-track" *ngIf="products.length > 0">
+        <div class="progress-fill" [style.width.%]="(readyCount / products.length) * 100"></div>
+      </div>
+    </div>
+
+    <div class="photo-list">
+      <div class="photo-card-row" *ngFor="let p of displayedProducts">
+        <img
+          class="thumb-img"
+          [src]="p.image || placeholder"
+          (error)="onImgError(p, $event)"
+          [alt]="p.name" />
+
+        <div class="item-meta">
+          <strong class="item-title">{{ p.name }}</strong>
+          <span class="item-cat">{{ p.category }}</span>
+          <span class="badge-status" [class.done]="hasValidPhoto(p)">
+            {{ hasValidPhoto(p) ? 'Foto terpasang' : 'Belum ada foto' }}
+          </span>
+        </div>
+
+        <div class="item-actions">
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            hidden
+            (change)="onSelectProductPhoto(p, $event)" />
+
+          <button
+            type="button"
+            class="btn-pick"
+            [disabled]="savingId === p.id"
+            (click)="fileInput.click()">
+            <ion-icon name="image-outline"></ion-icon>
+            <span>{{ savingId === p.id ? 'Menyimpan...' : (hasValidPhoto(p) ? 'Ganti' : 'Pilih Foto') }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-trash"
+            *ngIf="hasValidPhoto(p)"
+            [disabled]="savingId === p.id"
+            (click)="removeProductPhoto(p)"
+            aria-label="Hapus foto produk">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="all-done-box" *ngIf="displayedProducts.length === 0">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <p>Semua produk sudah memiliki foto.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

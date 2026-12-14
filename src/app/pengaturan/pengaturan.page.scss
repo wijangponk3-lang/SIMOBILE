@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   padding: 12px 4px;
   border-bottom: 1px solid var(--app-border);
   text-decoration: none;
@@ -37,13 +37,13 @@
 }
 
 .setting-item.link-item {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px 8px;
   transition: background 0.15s ease;
 }
 
 .setting-item.link-item:hover {
-  background: rgba(16, 185, 129, 0.08);
+  background: rgba(16, 185, 129, 0.09);
 }
 
 .setting-left {
@@ -81,6 +81,22 @@
 .setting-text span {
   font-size: 12px;
   color: var(--app-muted);
+}
+
+.count-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.count-pill.done {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
 }
 
 /* Toggle Switch Pill Modern */
@@ -130,166 +146,6 @@
   transform: translateX(22px);
 }
 
-/* Kelola Foto Produk di Pengaturan */
-.photo-manager-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--app-border);
-}
-
-.photo-sub {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--app-muted);
-}
-
-.filter-pill {
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.38);
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.filter-pill.active {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.product-photo-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.photo-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--app-surface-2, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--app-border);
-}
-
-.row-thumb {
-  width: 54px;
-  height: 54px;
-  border-radius: 11px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid var(--app-border);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.row-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}
-
-.row-name {
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.row-meta {
-  font-size: 12px;
-  color: var(--app-muted);
-}
-
-.status-tag {
-  display: inline-block;
-  width: fit-content;
-  margin-top: 2px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 700;
-  background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
-}
-
-.status-tag.ready {
-  background: rgba(16, 185, 129, 0.16);
-  color: #10b981;
-}
-
-.row-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.btn-upload-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(16, 185, 129, 0.42);
-  background: rgba(16, 185, 129, 0.14);
-  color: #10b981;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.btn-upload-row:hover:not(:disabled) {
-  background: rgba(16, 185, 129, 0.25);
-}
-
-.btn-upload-row:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-del-row {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid rgba(239, 68, 68, 0.32);
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.btn-del-row:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.22);
-}
-
-.empty-filter {
-  margin: 12px 0 4px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--app-muted);
-}
-
 .btn-outline-sm {
   height: 36px;
   padding: 0 14px;
@@ -311,4 +167,5 @@
 .chevron {
   font-size: 18px;
   color: var(--app-muted);
+  flex-shrink: 0;
 }

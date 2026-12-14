@@ -31,74 +31,26 @@
       </div>
     </div>
 
-    <!-- Kelola Foto Produk Massal / Cepat -->
+    <!-- Satu Tombol Pindah ke Halaman Kelola Foto Produk -->
     <div class="settings-card">
-      <div class="photo-manager-header">
-        <div>
-          <h3 class="settings-heading" style="margin-bottom: 4px;">Kelola Foto Produk</h3>
-          <p class="photo-sub">
-            {{ missingCount > 0 ? missingCount + ' dari ' + products.length + ' produk belum memiliki foto' : 'Semua produk sudah memiliki foto' }}
-          </p>
-        </div>
+      <h3 class="settings-heading">Katalog & Produk</h3>
 
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="onlyMissing"
-          (click)="onlyMissing = !onlyMissing">
-          {{ onlyMissing ? 'Tampilkan Semua' : 'Belum Ada Foto (' + missingCount + ')' }}
-        </button>
-      </div>
-
-      <div class="product-photo-list">
-        <div class="photo-row" *ngFor="let p of displayedProducts">
-          <img
-            class="row-thumb"
-            [src]="p.image || placeholder"
-            (error)="onImgError(p, $event)"
-            [alt]="p.name" />
-
-          <div class="row-info">
-            <strong class="row-name">{{ p.name }}</strong>
-            <span class="row-meta">{{ p.category }}</span>
-            <span class="status-tag" [class.ready]="hasValidPhoto(p)">
-              {{ hasValidPhoto(p) ? 'Foto terpasang' : 'Belum ada foto' }}
-            </span>
+      <a routerLink="/pengaturan/foto-produk" class="setting-item link-item">
+        <div class="setting-left">
+          <div class="setting-icon">
+            <ion-icon name="images-outline"></ion-icon>
           </div>
-
-          <div class="row-actions">
-            <input
-              #fileInput
-              type="file"
-              accept="image/*"
-              hidden
-              (change)="onSelectProductPhoto(p, $event)" />
-
-            <button
-              type="button"
-              class="btn-upload-row"
-              [disabled]="savingId === p.id"
-              (click)="fileInput.click()">
-              <ion-icon name="image-outline"></ion-icon>
-              <span>{{ savingId === p.id ? 'Menyimpan...' : (hasValidPhoto(p) ? 'Ganti' : 'Pilih Foto') }}</span>
-            </button>
-
-            <button
-              type="button"
-              class="btn-del-row"
-              *ngIf="hasValidPhoto(p)"
-              [disabled]="savingId === p.id"
-              (click)="removeProductPhoto(p)"
-              aria-label="Hapus foto produk">
-              <ion-icon name="trash-outline"></ion-icon>
-            </button>
+          <div class="setting-text">
+            <strong>Kelola Foto Produk</strong>
+            <span>Unggah & atur foto untuk semua barang di katalog</span>
           </div>
         </div>
 
-        <p class="empty-filter" *ngIf="displayedProducts.length === 0">
-          Semua produk sudah memiliki foto.
-        </p>
-      </div>
+        <span class="count-pill" [class.done]="missingPhotos === 0" *ngIf="totalProducts > 0">
+          {{ missingPhotos > 0 ? missingPhotos + ' belum ada foto' : 'Lengkap' }}
+        </span>
+        <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+      </a>
     </div>
 
     <!-- Pengaturan Sistem & Data -->

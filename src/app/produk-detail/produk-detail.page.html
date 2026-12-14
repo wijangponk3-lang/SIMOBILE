@@ -1,13 +1,68 @@
-<ion-header><ion-toolbar color="primary"><ion-buttons slot="start"><ion-back-button defaultHref="/produk"></ion-back-button></ion-buttons><ion-title>Detail Produk</ion-title><ion-buttons slot="end"><ion-button routerLink="/keranjang"><ion-icon name="cart" slot="icon-only"></ion-icon></ion-button></ion-buttons></ion-toolbar></ion-header>
-<ion-content class="ion-padding">
-  <div *ngIf="produk">
-    <img [src]="produk.gambar || kosong" [alt]="produk.nama">
-    <h1>{{produk.nama}}</h1>
-    <p>Stok: {{produk.stok}}</p>
-    <p>Harga beli: Rp {{produk.hargaBeli | number}}</p>
-    <p>Harga jual: Rp {{produk.hargaJual | number}}</p>
-    <p>Untung per barang: Rp {{produk.hargaJual - produk.hargaBeli | number}}</p>
-    <ion-button expand="block" [disabled]="produk.stok === 0" (click)="tambah()">Tambah ke keranjang</ion-button>
-    <p>{{pesan}}</p>
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <a routerLink="/produk" class="header-icon-btn" aria-label="Kembali ke Produk">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </a>
+    </ion-buttons>
+    <ion-title>Detail Produk</ion-title>
+    <ion-buttons slot="end">
+      <a routerLink="/keranjang" aria-label="Keranjang Belanja">
+        <ion-icon name="cart-outline"></ion-icon>
+      </a>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page detail-page" *ngIf="product">
+    <div class="detail-card">
+      <div class="detail-hero">
+        <img [src]="product.image || placeholder" (error)="onImgError($event)" [alt]="product.name" />
+        <span class="stock-pill" [class.warn]="product.stock > 0 && product.stock <= 10" [class.danger]="product.stock === 0">
+          {{ product.stock === 0 ? 'Stok habis' : 'Stok tersedia: ' + product.stock }}
+        </span>
+      </div>
+
+      <div class="detail-body">
+        <span class="cat-label">{{ product.category }}</span>
+        <h1 class="prod-title">{{ product.name }}</h1>
+
+        <div class="price-grid">
+          <div class="price-box">
+            <span>Harga Beli</span>
+            <strong>Rp {{ product.buyPrice | number:'1.0-0' }}</strong>
+          </div>
+          <div class="price-box highlight">
+            <span>Harga Jual</span>
+            <strong>Rp {{ product.sellPrice | number:'1.0-0' }}</strong>
+          </div>
+          <div class="price-box">
+            <span>Margin / Unit</span>
+            <strong>Rp {{ (product.sellPrice - product.buyPrice) | number:'1.0-0' }}</strong>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-cart-full"
+          [disabled]="product.stock === 0"
+          (click)="addToCart()">
+          <ion-icon name="cart-outline"></ion-icon>
+          <span>{{ product.stock === 0 ? 'Stok Habis' : 'Tambah ke Keranjang' }}</span>
+        </button>
+
+        <div class="crud-actions">
+          <a [routerLink]="['/produk-form', product.id]" class="btn-edit">
+            <ion-icon name="create-outline"></ion-icon>
+            <span>Edit Produk</span>
+          </a>
+          <button type="button" class="btn-delete" (click)="confirmDelete()">
+            <ion-icon name="trash-outline"></ion-icon>
+            <span>Hapus Produk</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </ion-content>
