@@ -1,4 +1,4 @@
-/* CSS inti Ionic */
+﻿/* CSS inti Ionic */
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
@@ -97,7 +97,7 @@ ion-header ion-toolbar ion-buttons[slot="end"] {
   order: 3 !important;
 }
 
-/* Tombol Drawer (≡) dan Tombol Back (←) di Header */
+/* Tombol Drawer (â‰¡) dan Tombol Back (â†) di Header */
 ion-menu-button,
 ion-back-button,
 .header-icon-btn {
@@ -145,7 +145,7 @@ ion-back-button button {
   pointer-events: auto !important;
 }
 
-/* Tombol aksi kanan header (contoh: Keranjang 🛒 1 di halaman Produk) */
+/* Tombol aksi kanan header (contoh: Keranjang ðŸ›’ 1 di halaman Produk) */
 ion-header ion-toolbar ion-buttons[slot="end"] ion-button,
 ion-header ion-toolbar ion-buttons[slot="end"] a,
 ion-header ion-toolbar ion-buttons[slot="end"] button {
@@ -213,9 +213,27 @@ html:not(.ion-palette-dark) ion-back-button,
 html:not(.ion-palette-dark) .header-icon-btn,
 html:not(.ion-palette-dark) ion-header ion-toolbar ion-title,
 html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] ion-button,
-html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] a {
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] a,
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] button {
+  color: #ffffff !important;
+  --color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+}
+html:not(.ion-palette-dark) ion-menu-button::part(native),
+html:not(.ion-palette-dark) ion-menu-button button,
+html:not(.ion-palette-dark) ion-back-button::part(native),
+html:not(.ion-palette-dark) ion-back-button button,
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] ion-icon {
+  color: #ffffff !important;
+}
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-title::before {
+  background: #ffffff !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9) !important;
+}
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons[slot="end"] ion-badge {
+  background: #ffffff !important;
   color: #047857 !important;
-  --color: #047857 !important;
 }
 
 /* =========================================================
@@ -601,3 +619,7 @@ ion-alert .alert-button-inner {
   height: 100% !important;
   color: inherit !important;
 }
+html:not(.ion-palette-dark) ion-header ion-toolbar { --background: #ffffff !important; background: #ffffff !important; --color: #047857 !important; color: #047857 !important; border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important; }
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-title, html:not(.ion-palette-dark) ion-header ion-toolbar ion-menu-button, html:not(.ion-palette-dark) ion-header ion-toolbar ion-back-button, html:not(.ion-palette-dark) ion-header ion-toolbar .header-icon-btn, html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons ion-button, html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons a { color: #047857 !important; --color: #047857 !important; background: rgba(16, 185, 129, 0.14) !important; border: 1px solid rgba(16, 185, 129, 0.35) !important; }
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-menu-button::part(native), html:not(.ion-palette-dark) ion-header ion-toolbar ion-menu-button button, html:not(.ion-palette-dark) ion-header ion-toolbar ion-back-button::part(native), html:not(.ion-palette-dark) ion-header ion-toolbar ion-back-button button, html:not(.ion-palette-dark) ion-header ion-toolbar ion-buttons ion-icon { color: #047857 !important; }
+html:not(.ion-palette-dark) ion-header ion-toolbar ion-title::before { background: #059669 !important; box-shadow: 0 0 6px rgba(5, 150, 105, 0.5) !important; }
