@@ -17,7 +17,7 @@ export class ProdukFormPage implements OnInit {
   private fb = inject(FormBuilder);
   private cdr = inject(ChangeDetectorRef);
 
-  editId: number | null = null;
+  editId: number | string | null = null;
   image = '';
   placeholder = PLACEHOLDER_IMAGE;
   categories = ['Beras & Tepung', 'Minyak & Bumbu', 'Gula & Susu', 'Minuman', 'Mi Instan'];
@@ -27,7 +27,7 @@ export class ProdukFormPage implements OnInit {
     category: ['', Validators.required],
     buyPrice: [null as number | null, [Validators.required, Validators.min(1)]],
     sellPrice: [null as number | null, [Validators.required, Validators.min(1)]],
-    stock: [null as number | null, [Validators.required, Validators.min(0), Validators.pattern(/^\d+\$/)]],
+    stock: [null as number | null, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
   });
 
   private labels: { [field: string]: string } = {
@@ -49,8 +49,9 @@ export class ProdukFormPage implements OnInit {
   ngOnInit() {
     this.route.params.subscribe(async params => {
       if (!params['id']) return;
-      this.editId = Number(params['id']);
-      const product = await this.productService.getById(this.editId);
+      const rawId = params['id'];
+      this.editId = /^\d+$/.test(rawId) ? Number(rawId) : rawId;
+      const product = await this.productService.getById(this.editId as number);
       if (product) {
         this.form.patchValue(product);
         this.image = product.image;
@@ -61,7 +62,6 @@ export class ProdukFormPage implements OnInit {
     });
   }
 
-  /** Pilih file foto dari komputer/HP dan kompres otomatis agar ringan di db.json */
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -144,8 +144,8 @@ export class ProdukFormPage implements OnInit {
       stock: Number(v.stock),
       image: this.image,
     };
-    const saved = this.editId
-      ? await this.productService.update({ id: this.editId, ...data })
+    const saved = this.editId !== null
+      ? await this.productService.update({ id: this.editId as number, ...data })
       : await this.productService.create(data);
     if (saved) this.router.navigate(['/produk']);
   }
